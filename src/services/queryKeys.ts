@@ -8,4 +8,9 @@ export const queryKeys = {
   lastRecording: () => [...queryKeys.all, 'last-recording'] as const,
   permission: () => [...queryKeys.all, 'permission'] as const,
   diagnostics: () => [...queryKeys.all, 'diagnostics'] as const,
+  // Client-only state written by native events. Kept outside `all` so a broad
+  // invalidation can never refetch (and wipe) it.
+  local: ['app-local'] as const,
+  notice: () => [...queryKeys.local, 'notice'] as const,
+  recordingError: () => [...queryKeys.local, 'recording-error'] as const,
 };
