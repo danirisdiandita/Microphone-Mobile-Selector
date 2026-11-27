@@ -2,8 +2,8 @@ node_modules/
 .expo/
 dist/
 web-build/
-android/
-ios/
+/android/
+/ios/
 *.apk
 *.aab
 *.keystore
@@ -15,3 +15,5 @@ npm-debug.*
 .DS_Store
 coverage/
 build-output/
+modules/*/android/build/
+modules/*/android/.gradle/
