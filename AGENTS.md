@@ -79,7 +79,14 @@ Every feature, chore, or bug fix is done in its own git worktree and then pushed
    - **If there are conflicts, resolve them yourself.** Keep the intent of both sides, follow the rules in this file, then re-run the checks. Only stop and ask if the two sides truly contradict each other on product behavior.
 6. **Push to dev:** `git push origin HEAD:dev`. If the push is rejected because `dev` moved, go back to step 5. Never force-push `dev`.
 7. **Clean up** after a successful push: `git worktree remove ../miccheck-<type>-<slug>` and `git branch -d <type>/<slug>`.
-8. Never commit secrets, keystores, `.env` files, or build output (`android/build`, `node_modules`, `.expo`).
+8. **Sync the main checkout:** after every git activity (push, rebase, merge, worktree cleanup, branch changes), bring the main checkout (the repo root directory, not a worktree) up to date with `dev`:
+   ```bash
+   git -C <main-checkout> fetch origin
+   git -C <main-checkout> switch dev
+   git -C <main-checkout> pull --ff-only origin dev
+   ```
+   The main checkout always stays on `dev` and matches `origin/dev`. If it has uncommitted changes or can't fast-forward, stop and report instead of discarding anything.
+9. Never commit secrets, keystores, `.env` files, or build output (`android/build`, `node_modules`, `.expo`).
 
 ## Working rules
 - Look at the repo before changing it. Build complete features; leave no scaffolding, placeholder screens, mock devices, or TODO stubs in core paths.
